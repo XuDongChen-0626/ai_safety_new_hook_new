@@ -17,10 +17,10 @@ size_t rfid_uplink_encode(uint16_t sequence,
 
 	frame[offset++] = RFID_UPLINK_MAGIC;
 	frame[offset++] = RFID_UPLINK_VERSION;
-	frame[offset++] = (uint8_t)(sequence & 0xffU);
 	frame[offset++] = (uint8_t)(sequence >> 8);
-	frame[offset++] = (uint8_t)(payload_len & 0xffU);
+	frame[offset++] = (uint8_t)(sequence & 0xffU);
 	frame[offset++] = (uint8_t)(payload_len >> 8);
+	frame[offset++] = (uint8_t)(payload_len & 0xffU);
 	frame[offset++] = count;
 	frame[offset++] = RFID_UPLINK_FRAME_FLAGS_NONE;
 
@@ -35,7 +35,7 @@ size_t rfid_uplink_encode(uint16_t sequence,
 
 	uint16_t crc = hook_cloud_crc16_ccitt(frame, (uint32_t)offset);
 
-	frame[offset++] = (uint8_t)(crc & 0xffU);
 	frame[offset++] = (uint8_t)(crc >> 8);
+	frame[offset++] = (uint8_t)(crc & 0xffU);
 	return offset;
 }
